@@ -299,53 +299,51 @@
                   </div>
                </div>
                <div class="column right">
+                  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+                  <script type="text/javascript">
+                     (function() {
+                        // https://dashboard.emailjs.com/admin/account
+                        emailjs.init('bHQ5YQaeEMEr65426');
+                     })();
+                  </script>
+                  <script type="text/javascript">
+                     window.onload = function() {
+                        document.getElementById('contact-form').addEventListener('submit', function(event) {
+                           event.preventDefault();
+                           // generate a five digit number for the contact_number variable
+                           this.contact_number.value = Math.random() * 100000 | 0;
+                           // these IDs from the previous steps
+                           emailjs.sendForm('service_qk9ougl', 'template_gdjsb3i', this)
+                                   .then(function() {
+                                      console.log('SUCCESS!');
+                                   }, function(error) {
+                                      console.log('FAILED...', error);
+                                   });
+                        });
+                     }
+                  </script>
                   <div class="text">Message me</div>
-                  <form id="contactForm" action="#" onsubmit="return sendEmail();">
+                  <form id="contact-form">
+                     <input type="hidden" name="contact_number">
                      <div class="fields">
                         <div class="field name">
-                           <input type="text" placeholder="Name" id="name" required>
+                           <input type="text" placeholder="Name" name="from_name" id="name" required>
                         </div>
                         <div class="field email">
-                           <input type="email" placeholder="Email" name="email" required>
+                           <input type="email" placeholder="Email" name="user_email" required>
                         </div>
                      </div>
                      <div class="field">
-                        <input type="text" id="subject" placeholder="Subject" required>
+                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
                      </div>
                      <div class="field textarea">
-                        <textarea id="message" cols="30" rows="10" placeholder="Describe Project..." required></textarea>
+                        <textarea id="message" name="message" cols="30" rows="10" placeholder="Describe Project..." required></textarea>
                      </div>
                      <div class="button">
-                        <button type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <button type="submit" value="Send">Send Message <i class="fas fa-paper-plane"></i></button>
                      </div>
                   </form>
                </div>
-
-               <script type="text/javascript">
-                  (function () {
-                     emailjs.init("bHQ5YQaeEMEr65426"); // Replace with your Public Key
-                  })();
-
-                  function sendEmail() {
-                     emailjs.send("service_qk9ougl", "template_q303yrq", {
-                        from_name: document.getElementById("name").value,
-                        to_email: document.querySelector("input[name='email']").value,
-                        from_email: document.querySelector("input[name='email']").value,
-                        subject: document.getElementById("subject").value,
-                        message: document.getElementById("message").value
-                     })
-                             .then(function(response) {
-                                if (response.status === 200) {
-                                   alert("Message sent successfully!");
-                                   document.querySelector("form#contactForm").reset(); // Clear the form after submission
-                                } else {
-                                   alert("Error sending message: " + response.statusText);
-                                }
-                             });
-
-                     return false; // Prevent default form submission
-                  }
-               </script>
             </div>
          </div>
       </section>

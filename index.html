@@ -315,9 +315,9 @@
                            // these IDs from the previous steps
                            emailjs.sendForm('service_qk9ougl', 'template_gdjsb3i', this)
                                    .then(function() {
-                                      console.log('SUCCESS!');
+                                      alert("sucessfully sent");
                                    }, function(error) {
-                                      console.log('FAILED...', error);
+                                      alert("failed to send");
                                    });
                         });
                      }
